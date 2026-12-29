@@ -1,0 +1,382 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=16pt,headsep=14pt]{geometry}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{navy}{HTML}{142D47}
+\definecolor{accent}{HTML}{006958}
+\definecolor{slate}{HTML}{465C70}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Hadamard hypercubes of every even order in dimension at least four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Hadamard hypercubes of every even order}
+\fancyhead[R]{\small\sffamily\color{slate}29 December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{intro}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}{\thesection}{.75em}{}
+\titlespacing{\section}{0pt}{11pt}{6pt}
+\newtheoremstyle{page}{6pt}{5pt}{\itshape}{}{\sffamily\bfseries\color{accent}}{.}{.45em}{}
+\theoremstyle{page}
+\newtheorem*{main}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sumprod}{\sum\nolimits}
+\newcommand{\tagline}[1]{\par\noindent\textsf{\textbf{\color{accent}#1}}\enspace}
+\newcommand{\breakpage}{\par\newpage}
+\renewcommand{\proofname}{\textsf{Proof}}
+\setlength{\parskip}{3.5pt plus .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{intro}
+{\sffamily\bfseries\color{accent}\small RESEARCH NOTE\hfill 29 DECEMBER 2026\par}
+\vspace{11pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont
+Hadamard hypercubes of every even order\\
+in dimension at least four\par}
+\vspace{9pt}
+{\color{navy}\hrule height .9pt}
+\vspace{8pt}
+\textbf{Abstract.}
+For each even $v>0$ we construct a four-dimensional sign array of order $v$
+whose parallel hyperplanes are pairwise orthogonal in every direction.
+A matching partition of a square grid allows short families of orthogonal
+words to be used independently on its parts. Three binary complementary
+pairs, doubling and ten small certificates supply the words at all orders.
+The construction is unconditional. A dimension-raising operation gives
+every dimension $d\ge4$. The proof has been formalized in Lean~4.
+
+\section{The existence question}
+Write $[v]=\{0,\ldots,v-1\}$. For $H:[v]^d\to\{-1,1\}$, let
+$H_{i,a}(x)$ denote the entry with $a$ inserted at coordinate $i$ into
+$x\in[v]^{d-1}$. The hyperplane condition is
+\begin{equation}\label{goal}
+  \sum_{x\in[v]^{d-1}} H_{i,a}(x)H_{i,b}(x)=0
+  \qquad(1\le i\le d,\quad a,b\in[v],\quad a\ne b).
+\end{equation}
+This is the $(v,d,d-1)$ condition of Bahmanian and Suda~\cite{BS}.
+No condition on lower-dimensional sections is imposed.
+\begin{main}
+Let $v>1$ and $d\ge4$ be integers. A sign array satisfying
+\eqref{goal} exists if and only if $v$ is even.
+\end{main}
+Necessity follows because the left side is a sum of $v^{d-1}$ signs.
+For $v=1$ the condition is vacuous.
+
+Kr\v cadinac, Pav\v cevi\'c and Tabak~\cite[p.~2]{KPT} cite
+Yang, Niu and Xu~\cite[Question~12, p.~419]{Yang} for the all-even existence
+question in the discussion of dimensions at least four.
+Yang~\cite[p.~87]{Yang86} raised the all-even question and stated a
+conditional result assuming the ordinary Hadamard conjecture.
+See also \cite{Yang88} and \cite[slide~5]{Talk}. We remove this hypothesis
+for \eqref{goal} when $d\ge4$. The companion paper treats $d=3$. The ordinary matrix question remains open.
+
+\tagline{Reduction to dimension four.}
+Identify $[v]$ with $\Z/v\Z$. From a solution $H$ in dimension $d$ form
+\[
+  H'(x_1,\ldots,x_{d+1})=H(x_1+x_2,x_3,\ldots,x_{d+1}).
+\]
+For a comparison in the first two directions, fixing the other summand
+gives a comparison between distinct translates in $H$. For any other
+direction each sum $x_1+x_2$ occurs $v$ times. Both calculations give
+zero. This is the construction stated in \cite[Theorem~1.2]{KPT}.
+We will build a four-dimensional solution directly.
+
+\breakpage
+\section{Combining two pairs of coordinates}
+Fix $v=2n$, put $X=\Z/n\Z$, and label each coordinate by
+$(i,a)\in X\times\B$. Use the eight signed coordinate vectors
+$\A=\{\pm e_{rs}: r,s\in\B\}\subset\mathbb R^4$. For $u=\epsilon e_{rs}$
+define a $2\times2$ sign matrix
+\[
+   B_u(a,b)=\epsilon(-1)^{ab+ra+sb}.
+\]
+Each $B_u$ has orthogonal rows and orthogonal columns. In addition,
+summing the two binary characters separately gives
+\begin{equation}\label{masks}
+  \sum_{a,b\in\B} B_u(a,b) B_{u'}(a,b)=4\ip{u}{u'} .
+\end{equation}
+
+Partition $X^2$ into groups indexed by a finite set $I$ of size $R$,
+using $g:X^2\to I$. Each group must be a \emph{matching}, so two different
+members agree in neither coordinate. Let $C_t:X^2\to\A$ for $t\in I$
+satisfy
+\begin{equation}\label{words}
+    \sum_{q\in g^{-1}(h)}\ip{C_t(q)}{C_{t'}(q)}=0
+       \qquad(h\in I,\ t\ne t').
+\end{equation}
+Thus a group of size $m$ needs $R$ mutually orthogonal words of length $m$
+over $\A$. The words for different groups may be chosen independently.
+
+For a pair of full coordinates $P=((i,a),(j,b))$, set $p=(i,j)$ and
+$F_t(P)=B_{C_t(p)}(a,b)$. Use $q$ similarly for a second pair $Q$.
+\begin{lemma}\label{join}
+The four-dimensional array
+\begin{equation}\label{recipe}
+ H(P,Q)= F_{g(q)}(P)\, F_{g(p)}(Q)
+\end{equation}
+satisfies \eqref{goal}.
+\end{lemma}
+\begin{proof}
+The entries are signs and $H(P,Q)=H(Q,P)$. Sum over the two free
+bits in $Q$ using \eqref{masks}. For fixed $P,P'$ this gives
+\begin{align*}
+ \sum_Q H(P,Q)H(P',Q)
+ &=4\sum_{h\in I} F_h(P) F_h(P')
+       \sum_{q\in g^{-1}(h)}
+        \ip{C_{g(p)}(q)}{C_{g(p')}(q)} .
+\end{align*}
+To compare distinct first coordinates $(i,a),(i',a')$, keep the same
+second coordinate $(j,b)$ on both sides. If $i\ne i'$, the matching
+property gives $g(i,j)\ne g(i',j)$, so \eqref{words} kills every inner sum.
+If $i=i'$, then $a\ne a'$ and the inner sum is $|g^{-1}(h)|$.
+For each fixed $j,h$, summing $F_h(P)F_h(P')$ over $b$ gives zero by
+row orthogonality of $B_{C_h(i,j)}$.
+
+The second direction uses the matching property with $i$ fixed and
+column orthogonality when $j=j'$. Exchanging $P$ and $Q$ proves the
+third and fourth directions.
+\end{proof}
+The remaining task is to arrange \eqref{words} with enough words on
+\emph{every} group. The two possible group sizes will differ by at most one.
+\breakpage
+\section{Two lengths of orthogonal words}
+A binary complementary pair~\cite{Golay} consists of signs
+$A=(a_0,\ldots,a_{t-1})$ and $B=(b_0,\ldots,b_{t-1})$ such that
+\begin{equation}\label{golay}
+ \sum_{i=0}^{t-1-k} (a_i a_{i+k}+b_i b_{i+k})=0\qquad (1\le k<t).
+\end{equation}
+We will use lengths $t=2^j s$ for $j\ge0$ and $s\in\{1,10,26\}$.
+The following integers specify the initial pairs. For a mask $M$,
+its letter at index $i$ is $(-1)^{\lfloor M/2^i\rfloor}$.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s$& mask of $A$ & mask of $B$\\\midrule
+1&0&0\\
+10&172&772\\
+26&2534680&60622224\\\bottomrule
+\end{tabular}
+\end{center}
+Substitution in \eqref{golay} gives zero at all $0+9+25=34$ positive
+lags in the three checks. For doubling, concatenate to obtain $(AB,A(-B))$.
+At every lag the two contributions crossing the join cancel, and
+the two within-part contributions give twice the old sum, understood
+as zero at lags at least $t$. This proves \eqref{golay} at the stated lengths.
+
+\begin{lemma}\label{two}
+Given a complementary pair of length $t$, for either $m=2t$ or $m=2t+1$
+there are $2m$ mutually orthogonal words of length $m$ over $\A$.
+\end{lemma}
+\begin{proof}
+Use coordinate order $00,01,10,11$. On $\Z/m\Z$ write $a$ for $A$
+supported on positions $0,\ldots,t-1$ and $b$ for $B$ supported on
+$t,\ldots,2t-1$, extending by zero elsewhere. Let $c$ be zero when
+$m=2t$, and the unit impulse at $2t$ otherwise. Put
+\[
+  U(x)=(a(x),b(x),c(x),0),\qquad
+  V(x)=(b(-x),-a(-x),0,c(-x)).
+\]
+Each vector has exactly one nonzero entry, a sign. Take all $m$ cyclic
+translates of each word. For a nonzero shift $h$, the sum
+$\sum_x\ip{U(x)}{U(x-h)}$ groups into aperiodic contributions with
+integer differences congruent to $h$ modulo $m$. Each difference is
+nonzero. For the first two components the sums vanish by \eqref{golay},
+including negative lags by symmetry. The impulse contributes zero.
+Reflection and a signed coordinate permutation give the same conclusion
+for $V$.
+
+Between the two families, at any shifts $i,j$, the inner product is
+\[
+ \sum_x\bigl(a(x-i)b(j-x)-b(x-i)a(j-x)\bigr)=0
+\]
+by the substitution $x\mapsto i+j-x$. Each word has squared norm $m$.
+\end{proof}
+The optional last position allows us to absorb a remainder in the grid
+partition without reducing the number of available words.
+
+\breakpage
+\section{Partitioning the square grid}
+Suppose $L=2t$ comes from a complementary pair and
+\begin{equation}\label{fit}
+     L\le n,\qquad \left\lfloor n^2/L\right\rfloor\le 2L .
+\end{equation}
+If $n=L$ or $n=L+1$, use $g(i,j)=i+j$ modulo $n$. These $n$ matchings
+each have $n$ positions, indexed by $i$. Lemma~\ref{two} supplies $2n$
+words of length $n$, of which we use $n$.
+
+For $n\ge L+2$, write $n^2=RL+p$ with $0\le p<L$. Then
+$n\le R\le 2L$ and $p<R$. List the grid in the order
+\begin{equation}\label{tour}
+     u\longmapsto
+     \bigl(u\bmod n,\ (u+\lfloor u/n\rfloor)\bmod n\bigr),
+       \qquad 0\le u<n^2 .
+\end{equation}
+The first coordinate and the difference of the two coordinates recover
+the remainder and quotient of $u$ by $n$, so this is a bijection.
+Cut the list into $p$ consecutive groups of size $L+1$ followed by $R-p$
+groups of size $L$.
+
+\begin{center}
+  \includegraphics[width=.94\linewidth]{matchings.pdf}
+\end{center}
+\noindent
+Two indices in one group differ by $1\le\delta\le L\le n-2$ if ordered
+strictly increasingly. Their first coordinates differ by $\delta$ modulo $n$.
+Their second coordinates differ by $\delta$ or $\delta+1$, since the
+quotient increases by at most one. Neither difference vanishes modulo $n$.
+This proves the matching property. Each group has size $m\in\{L,L+1\}$.
+As $R\le2L\le2m$, Lemma~\ref{two} gives \eqref{words}. Lemma~\ref{join}
+now applies.
+
+\tagline{Every $n\ge32$.}
+Take the unique power of two $r$ with $32r\le n<64r$ and choose
+\[
+L=\begin{cases}
+ 32r& 32r\le n<40r,\\
+ 40r& 40r\le n<52r,\\
+ 52r& 52r\le n<64r .
+\end{cases}
+\]
+The three half-lengths are $16r$, $20r$, $26r$, all available by
+doubling. In the three intervals the ratio $n/L$ is strictly less than
+$40/32$, $52/40$, $64/52$, respectively. All three are below $\sqrt2$,
+so \eqref{fit} holds throughout.
+\breakpage
+\section{Small half-orders}
+For $1\le n<32$ use \eqref{fit} on the following intervals.
+The last row of the table records the largest possible quotient on
+each interval, evaluated at its right endpoint.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$n$& $2$--$3$ & $4$--$5$ & $8$--$11$ & $16$--$22$ & $23$--$28$\\
+$L$ & 2&4&8&16&20\\
+$\max\lfloor n^2/L\rfloor$ &4&6&15&30&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the ten remaining half-orders we use the same combination
+\eqref{recipe}, with $g(i,j)=i+j$ modulo $n$. We can now use a single
+word $D$ of length $n$ whose cyclic translates are mutually orthogonal.
+Indeed, set $C_t(i,j)=D(i+t)$, with indices modulo $n$. For each fixed
+group $h$ the parameter $i$ runs through $\Z/n\Z$ exactly once, so
+\eqref{words} is equivalent to
+\begin{equation}\label{certificate}
+   \sum_{i=0}^{n-1}\ip{D((i+k)\bmod n)}{D(i)}=0
+           \qquad(1\le k<n).
+\end{equation}
+In the table, \texttt{a,b,c,d} denote $e_{00},e_{01},e_{10},e_{11}$,
+respectively. Uppercase denotes the negative of that vector.
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}rl@{}}
+\toprule
+$n$ & $D$ in order of increasing index\\\midrule
+1 & \texttt{a}\\
+6 & \texttt{AaacDc}\\
+7 & \texttt{bBBacdc}\\
+12 & \texttt{bBABaadDcdcc}\\
+13 & \texttt{bAaBaaacdDDdc}\\
+14 & \texttt{AaAaaaacdCDcdc}\\
+15 & \texttt{bABaabaacCDdDcc}\\
+29 & \texttt{BabaAbABabaaBaaCCcDCDdDdCDccc}\\
+30 & \texttt{bBBBBAbBAAaBABaDcCdCCDCccdDdcc}\\
+31 & \texttt{BbbaAaAAaaaaabBaCcDcdDDDdddcdCc}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $148$ nonzero-shift tests in \eqref{certificate} give zero.
+For an independent check, run the following loop for each word
+\texttt{D}, using zero-based indices.
+\begin{verbatim}
+    n = len(D)
+    for k in range(1, n):
+        E = D[k:] + D[:k]
+        assert sum((x == y) - (x == y.swapcase())
+                   for x, y in zip(D, E)) == 0
+\end{verbatim}
+This verifies \eqref{words} in the last cases, completing the proof of
+the theorem. The construction uses no primality or factorization
+assumptions on the side length.
+
+\breakpage
+\section{Verification and use}
+\tagline{Formal statement.}
+The accompanying file \texttt{Hyperplanes.lean} uses Lean~4.37.1 and
+mathlib at the tag \texttt{v4.37.1}. The predicate
+\texttt{ProjectiveCube.Sections} requires sign entries and the sum
+\eqref{goal}, using \texttt{Fin.insertNth} to put the fixed coordinate back
+in its original position. In the namespace \texttt{FourSpace}, the declaration
+\texttt{explicit\_sections} expands the existence statement directly in
+terms of integer sums. Its dimension parameter is $d-1$. The declarations
+\texttt{every\_even} and \texttt{classification} use $d$ itself.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Selected Lean declarations in \texttt{FourSpace}\\
+\midrule
+Complementary pairs & \texttt{HasPair.twice}, \texttt{ten}, \texttt{twentysix}\\
+Orthogonal words & \texttt{family\_code}, \texttt{doubled\_code}\\
+Grid matching & \texttt{close\_unique}, \texttt{by\_groups}, \texttt{fill}\\
+Four-direction orthogonality & \texttt{block\_dot}, \texttt{formula}, \texttt{construct}\\
+All half-orders & \texttt{from32}, \texttt{direct}, \texttt{from\_small}\\
+Main theorems & \texttt{dimension\_four}, \texttt{every\_even}, \texttt{classification}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Finite tests use kernel reduction on explicit integers. The cyclic
+certificates are stored as three bit masks specifying the two color bits
+and the sign at each position. The formal proof does not depend on
+external search or numerical linear algebra.
+
+\tagline{Entrywise evaluation.}
+In \eqref{tour} the position of $(i,j)$ is $n((j-i)\bmod n)+i$.
+Quotient and remainder by the relevant group length locate its group
+and its index. A letter of a doubled pair is obtained by descending
+one branch at each concatenation. Thus the array can be queried without
+storing its $v^d$ entries. The accompanying \texttt{hyperplanes.py} implements
+this rule using integer arithmetic.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{BS}
+A. Bahmanian and S. Suda, \emph{Hadamard Hypercubes}, 2026,
+\href{https://arxiv.org/abs/2605.16722}{arXiv:2605.16722}.
+\bibitem{Golay}
+M. J. E. Golay, \emph{Complementary series}, IRE Trans. Inform. Theory
+\textbf{7} (1961), 82--87. \href{https://doi.org/10.1109/TIT.1961.1057620}{DOI 10.1109/TIT.1961.1057620}.
+\bibitem{Talk}
+V. Kr\v cadinac, \href{https://web.math.pmf.unizg.hr/acco/conf/CSEECDMA-HigherDim.pdf\#page=19}{\emph{On higher-dimensional Hadamard matrices and designs}},
+conference slides, 11 June 2024, slide 5.
+\bibitem{KPT}
+V. Kr\v cadinac, M. O. Pav\v cevi\'c and K. Tabak, \emph{Three-dimensional
+Hadamard matrices of Paley type}, Finite Fields Appl. \textbf{92} (2023),
+102306. \href{https://arxiv.org/pdf/2305.12415v2\#page=2}{arXiv:2305.12415v2}.
+\bibitem{Yang86}
+Y. X. Yang, \emph{Proofs of some conjectures about higher-dimensional
+Hadamard matrices} (in Chinese), Kexue Tongbao \textbf{31} (1986), no.~2,
+85--88. \href{https://doi.org/10.1360/csb1986-31-2-85}{DOI 10.1360/csb1986-31-2-85}.
+\bibitem{Yang88}
+Y. X. Yang, \emph{A new proof for the higher-dimensional Hadamard matrices},
+J. Syst. Sci. Math. Sci. \textbf{8} (1988), no.~1, 52--55.
+\href{https://zbmath.org/0654.05015}{Summary, Zbl 0654.05015}.
+\bibitem{Yang}
+Y. X. Yang, X. X. Niu and C. Q. Xu, \emph{Theory and Applications of
+Higher-Dimensional Hadamard Matrices}, 2nd ed., Chapman \& Hall/CRC,
+2010. The question number and page are cited through \cite{KPT}.
+\end{thebibliography}
+\endgroup
+\end{document}

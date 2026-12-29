@@ -1,0 +1,4 @@
+con-leche: accepted 2452 declarations, 3 axioms justified by the solution ../all.ndjson (24705 declarations accepted) (--verified)
+con-leche: axiom hadamard_cube_conjecture justified by the solution
+con-leche: axiom ProjectiveCube.all_orders_and_dimensions justified by the solution
+con-leche: axiom ProjectiveCube.half_agreements justified by the solution

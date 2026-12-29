@@ -1,0 +1,20 @@
+3 Golay pairs, 2 additional normal sequences and 20 base sequences passed.
+11 cyclic tables passed all 3,456 nonzero shift tests.
+All six projective templates passed the entry and Gram identities.
+The 36-point array, ternary offsets, quaternion signs and binary tiles passed.
+Length sets below 15,000 have sizes 2,259 and 2,259. Last shift 289.
+Every length below 15,000 is attainable with 8 directions.
+Length sets below 500,000 have sizes 12,502 and 11,976. Last shift 10,370.
+Every length below 500,000 is attainable with 9 directions.
+4,835 four-direction lengths including zero, 24,391 matrix orders.
+Both grids cover every residue. Their scaling bounds hold.
+The two additive families cover 499,192 odd half-orders below 1,000,000.
+The other 808 half-orders have maximum 369,095.
+    1  unit
+   79  multiple of nine
+  269  prime power
+  142  symmetric conference
+   13  starting table
+  256  two prime powers
+   48  starting table times a prime power
+No uncovered odd half-order below one million.

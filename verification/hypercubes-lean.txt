@@ -1,0 +1,17 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Elaborating Hyperplanes.lean
+'FourSpace.every_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSpace.explicit_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSpace.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Hyperplanes with leanchecker-paranoid
+replaying Hyperplanes
+Elaborating Check.lean
+'all_orders_and_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'half_agreements' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Check with leanchecker-paranoid
+replaying Check
+Both files passed elaboration and kernel replay.
+Exporting the main declarations and their dependencies.
+Rechecking the export with Lean.
+Lean default kernel accepts the solution

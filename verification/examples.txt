@@ -1,0 +1,12 @@
+Side 6. balanced table of size 3.
+SHA-256 230a09cbf00a05e86606c68b00d9f9f8348203247ec25d8c68ac72c87496bc8f
+All 45 comparisons passed with 18 agreements each.
+Side 210. 105 = 81 × 1 + 2 × 12, m = 3, L = 4, v = 3.
+SHA-256 e91610de8e63a7e20f0933ba4c623bd830e1e15621c343cebaa14a715909984e
+All 65,835 comparisons passed with 22,050 agreements each.
+Side 306. nine translated cubes with a word of length 17.
+SHA-256 c330ab054f98dd6d9309e5416f2353feb82b13945d6468f5bc479bc661411e29
+All 139,995 comparisons passed with 46,818 agreements each.
+Side 518. projective extension of a size-7 table over F_37.
+SHA-256 f41a72b95ce0127b2b394e518dcd6e4081f48baca478a29a006f28ceab301dec
+All 401,709 comparisons passed with 134,162 agreements each.

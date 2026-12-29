@@ -1,0 +1,16 @@
+test_composed_array (__main__.TestExamples.test_composed_array) ... ok
+test_examples (__main__.TestExamples.test_examples) ... ok
+test_invalid_inputs (__main__.TestExamples.test_invalid_inputs) ... ok
+test_plans (__main__.TestExamples.test_plans) ... ok
+test_transitions (__main__.TestExamples.test_transitions) ... ok
+test_finite_fields (__main__.TestMatrices.test_finite_fields) ... ok
+test_matrices_on_tags (__main__.TestMatrices.test_matrices_on_tags) ... ok
+test_small (__main__.TestMatrices.test_small) ... ok
+test_golay (__main__.TestWords.test_golay) ... ok
+test_length_sets (__main__.TestWords.test_length_sets) ... ok
+test_products (__main__.TestWords.test_products) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.899s
+
+OK

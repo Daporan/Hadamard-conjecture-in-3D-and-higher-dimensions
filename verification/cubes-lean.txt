@@ -1,0 +1,128 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Elaborating Hadamard/Basic.lean
+Replaying Hadamard.Basic with leanchecker-paranoid
+replaying Hadamard.Basic
+Elaborating Hadamard/Tables.lean
+Replaying Hadamard.Tables with leanchecker-paranoid
+replaying Hadamard.Tables
+Elaborating Hadamard/Words.lean
+Replaying Hadamard.Words with leanchecker-paranoid
+replaying Hadamard.Words
+Elaborating Hadamard/Cyclic.lean
+Replaying Hadamard.Cyclic with leanchecker-paranoid
+replaying Hadamard.Cyclic
+Elaborating Hadamard/Certificates/N21.lean
+Replaying Hadamard.Certificates.N21 with leanchecker-paranoid
+replaying Hadamard.Certificates.N21
+Elaborating Hadamard/Certificates/N33.lean
+Replaying Hadamard.Certificates.N33 with leanchecker-paranoid
+replaying Hadamard.Certificates.N33
+Elaborating Hadamard/Certificates/N35.lean
+Replaying Hadamard.Certificates.N35 with leanchecker-paranoid
+replaying Hadamard.Certificates.N35
+Elaborating Hadamard/Certificates/N57.lean
+Replaying Hadamard.Certificates.N57 with leanchecker-paranoid
+replaying Hadamard.Certificates.N57
+Elaborating Hadamard/Certificates/N65.lean
+Replaying Hadamard.Certificates.N65 with leanchecker-paranoid
+replaying Hadamard.Certificates.N65
+Elaborating Hadamard/Certificates/N77.lean
+Replaying Hadamard.Certificates.N77 with leanchecker-paranoid
+replaying Hadamard.Certificates.N77
+Elaborating Hadamard/Certificates/N91.lean
+Replaying Hadamard.Certificates.N91 with leanchecker-paranoid
+replaying Hadamard.Certificates.N91
+Elaborating Hadamard/Certificates/N93.lean
+Replaying Hadamard.Certificates.N93 with leanchecker-paranoid
+replaying Hadamard.Certificates.N93
+Elaborating Hadamard/Certificates/N165.lean
+Replaying Hadamard.Certificates.N165 with leanchecker-paranoid
+replaying Hadamard.Certificates.N165
+Elaborating Hadamard/Certificates/N253.lean
+Replaying Hadamard.Certificates.N253 with leanchecker-paranoid
+replaying Hadamard.Certificates.N253
+Elaborating Hadamard/Certificates/N273.lean
+Replaying Hadamard.Certificates.N273 with leanchecker-paranoid
+replaying Hadamard.Certificates.N273
+Elaborating Hadamard/Directions.lean
+Replaying Hadamard.Directions with leanchecker-paranoid
+replaying Hadamard.Directions
+Elaborating Hadamard/Encoding.lean
+Replaying Hadamard.Encoding with leanchecker-paranoid
+replaying Hadamard.Encoding
+Elaborating Hadamard/Translations.lean
+Replaying Hadamard.Translations with leanchecker-paranoid
+replaying Hadamard.Translations
+Elaborating Hadamard/Frames.lean
+Replaying Hadamard.Frames with leanchecker-paranoid
+replaying Hadamard.Frames
+Elaborating Hadamard/Yang.lean
+Replaying Hadamard.Yang with leanchecker-paranoid
+replaying Hadamard.Yang
+Elaborating Hadamard/BaseSequences.lean
+Replaying Hadamard.BaseSequences with leanchecker-paranoid
+replaying Hadamard.BaseSequences
+Elaborating Hadamard/LengthSets.lean
+Replaying Hadamard.LengthSets with leanchecker-paranoid
+replaying Hadamard.LengthSets
+Elaborating Hadamard/Circulants.lean
+Replaying Hadamard.Circulants with leanchecker-paranoid
+replaying Hadamard.Circulants
+Elaborating Hadamard/Clifford.lean
+Replaying Hadamard.Clifford with leanchecker-paranoid
+replaying Hadamard.Clifford
+Elaborating Hadamard/Gluing.lean
+Replaying Hadamard.Gluing with leanchecker-paranoid
+replaying Hadamard.Gluing
+Elaborating Hadamard/Quaternions.lean
+Replaying Hadamard.Quaternions with leanchecker-paranoid
+replaying Hadamard.Quaternions
+Elaborating Hadamard/Multiplication.lean
+Replaying Hadamard.Multiplication with leanchecker-paranoid
+replaying Hadamard.Multiplication
+Elaborating Hadamard/MatrixOrders.lean
+Replaying Hadamard.MatrixOrders with leanchecker-paranoid
+replaying Hadamard.MatrixOrders
+Elaborating Hadamard/Residues.lean
+Replaying Hadamard.Residues with leanchecker-paranoid
+replaying Hadamard.Residues
+Elaborating Hadamard/Intervals.lean
+Replaying Hadamard.Intervals with leanchecker-paranoid
+replaying Hadamard.Intervals
+Elaborating Hadamard/Small.lean
+Replaying Hadamard.Small with leanchecker-paranoid
+replaying Hadamard.Small
+Elaborating Hadamard/Stock.lean
+Replaying Hadamard.Stock with leanchecker-paranoid
+replaying Hadamard.Stock
+Elaborating Hadamard/Classification.lean
+Replaying Hadamard.Classification with leanchecker-paranoid
+replaying Hadamard.Classification
+Elaborating Hadamard/Theorem.lean
+'ProjectiveCube.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveCube.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hadamard_cube_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem hadamard_cube_conjecture : ∀ (v : ℕ),
+  0 < v →
+    Even v →
+      ∃ H,
+        (∀ (i j k : Fin v), H i j k = 1 ∨ H i j k = -1) ∧
+          (∀ (a b : Fin v), a ≠ b → ∑ j, ∑ k, H a j k * H b j k = 0) ∧
+            (∀ (a b : Fin v), a ≠ b → ∑ i, ∑ k, H i a k * H i b k = 0) ∧
+              ∀ (a b : Fin v), a ≠ b → ∑ i, ∑ j, H i j a * H i j b = 0 :=
+fun v hv he => ProjectiveCube.all_even v hv he
+Replaying Hadamard.Theorem with leanchecker-paranoid
+replaying Hadamard.Theorem
+Elaborating Hadamard/Dimensions.lean
+'ProjectiveCube.all_orders_and_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveCube.half_agreements' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Hadamard.Dimensions with leanchecker-paranoid
+replaying Hadamard.Dimensions
+Elaborating Hadamard.lean
+'hadamard_cube_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveCube.all_orders_and_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectiveCube.half_agreements' depends on axioms: [propext, Classical.choice, Quot.sound]
+All files elaborated and all proof modules replayed.
+Exporting the three principal declarations and their dependencies.
+Rechecking the export with Lean.
+Lean default kernel accepts the solution

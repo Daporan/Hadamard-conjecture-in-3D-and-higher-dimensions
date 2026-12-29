@@ -1,0 +1,4 @@
+All word inner products and graph partitions at half-orders 1 to 128 passed.
+Direct integral Gram tests passed for sides 2,4,...,20 in dimension 4
+and (side, dimension) = (2,8), (4,6), (6,5), (10,5).
+Large-order random access passed.

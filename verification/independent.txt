@@ -1,0 +1,17 @@
+Selected output from the export checkers on 29 December 2026
+
+cubes
+SHA-256 of all.ndjson  7de2bb0624590c425922ccfa54773feedb948421af462dc41ab6aa77c970d365
+leanchecker-paranoid   Lean default kernel accepts the solution
+lean4lean              checked 24702 declarations
+nanoda_bin             Checked 26028 declarations with no errors
+con-ron                con-ron: accepted 24705 declarations (--verified)
+con-leche              con-leche: accepted 24705 declarations (--verified)
+
+hypercubes
+SHA-256 of all.ndjson  42e4e1823c6cd410a9c6f0edd094cf8bddb696fad49d49994c71061f2bfd010a
+leanchecker-paranoid   Lean default kernel accepts the solution
+lean4lean              checked 7568 declarations
+nanoda_bin             Checked 8269 declarations with no errors
+con-ron                con-ron: accepted 7571 declarations (--verified)
+con-leche              con-leche: accepted 7571 declarations (--verified)
