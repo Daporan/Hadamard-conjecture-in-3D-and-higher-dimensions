@@ -7,12 +7,12 @@ This standalone Lean 4 project depends on Mathlib. It proves all positive even s
 With [elan](https://github.com/leanprover/elan) and Git installed, run the following in `hypercubes/lean`.
 
 ```sh
-lake exe cache get
+lake exe cache get Check.lean
 lake build
 lake env bash verify.sh
 ```
 
-Pass `--export` after `verify.sh` to export the four principal declarations and check them again with Lean. See the [verification guide](../../verification/README.md) for additional independent checkers.
+The cache command uses `Check.lean` so it selects the imports of both source files. Pass `--export` after `verify.sh` to export the four principal declarations and check them again with Lean. See the [verification guide](../../verification/README.md) for additional independent checkers.
 
 The last command recompiles both files in order with warnings treated as errors, then replays their declarations with `leanchecker-paranoid` if available or `leanchecker` otherwise. With a matching Mathlib already built and on `LEAN_PATH`, `bash verify.sh` suffices.
 

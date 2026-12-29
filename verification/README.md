@@ -10,12 +10,21 @@ Install [elan](https://github.com/leanprover/elan) and Git. From the repository 
 
 ```sh
 cd cubes/lean
-lake exe cache get
+lake exe cache get Hadamard.lean
 lake build
 lake env bash verify.sh --export
 ```
 
-Run the same sequence in [hypercubes/lean](../hypercubes/lean) to check the separate construction. Use a fresh shell from the repository root or change from `cubes/lean` with `cd ../../hypercubes/lean`. See the [cube](../cubes/lean/README.md) and [hypercube](../hypercubes/lean/README.md) build notes for details.
+To check the separate construction, start again in the repository root.
+
+```sh
+cd hypercubes/lean
+lake exe cache get Check.lean
+lake build
+lake env bash verify.sh --export
+```
+
+The named root files limit each cache download to the imported dependencies. See the [cube](../cubes/lean/README.md) and [hypercube](../hypercubes/lean/README.md) build notes for details.
 
 The check script elaborates the source files with warnings treated as errors and replays the proof modules. The last step exports the main declarations and their dependencies, then checks the result with `leanchecker --from-export`. Generated files stay in `.verification`. Omit `--export` to stop after the module checks.
 
@@ -54,7 +63,7 @@ The [script](recheck.sh) invokes five programs shipped with this Lean toolchain,
 
 Counts are the declarations reported by each program. The programs use different counting conventions. The [selected checker output](independent.txt) includes the SHA-256 digests of the two exports. Each export was reproduced byte for byte in a second build here. A digest identifies a particular run. A different toolchain can change the serialization.
 
-The runs on 29 December 2026 used Lean 4.37.1 on Linux x86-64, `lean4export` 3.1.0 and [Mathlib v4.37.1](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). Lake used local copies of the pinned dependencies. The cube export is about 145 MiB and the direct proof export about 34 MiB. The larger numerical steps take several minutes. The records omit machine-specific timing lines.
+The runs on 29 December 2026 used Lean 4.37.1 on Linux x86-64, `lean4export` 3.1.0 and [Mathlib v4.37.1](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). The replays used local copies of the pinned dependencies. A separate build from a fresh GitHub clone used the committed manifests and retrieved all nine pinned revisions. The cube export is about 145 MiB and the direct proof export about 34 MiB. The larger numerical steps take several minutes. The records omit machine-specific timing lines.
 
 ## 4. Recompute the numerical certificates
 

@@ -22,11 +22,11 @@ theorem hadamard_cube_conjecture (v : ℕ) (hv : 0 < v) (he : Even v) :
 Use [elan](https://github.com/leanprover/elan) and Git. From this directory, `cubes/lean`, run
 
 ```sh
-lake exe cache get
+lake exe cache get Hadamard.lean
 lake build
 ```
 
-The first command obtains Mathlib build artifacts. The [toolchain](lean-toolchain), [Lake configuration](lakefile.toml) and [manifest](lake-manifest.json) select Lean 4.37.1 and Mathlib v4.37.1. The proof uses no external numerical input at build time. All certificates are present in the Lean sources.
+The first command fetches the cached dependencies imported by the root module. Every local source file is still compiled by Lake. The [toolchain](lean-toolchain), [Lake configuration](lakefile.toml) and [manifest](lake-manifest.json) select Lean 4.37.1 and Mathlib v4.37.1. The proof uses no external numerical input at build time. All certificates are present in the Lean sources.
 
 ## Replay the kernel checks
 
