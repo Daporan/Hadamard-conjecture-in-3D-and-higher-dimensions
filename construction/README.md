@@ -64,7 +64,7 @@ The [example program](../verification/examples.py) checks every entry and every 
 ## How the code follows the proof
 
 * [orders.py](orders.py) removes no factors from large unknown integers. Given an odd half-order it chooses the finite or scaled parameters from the proof. Only small auxiliary orders need trial division.
-* [words.py](words.py) implements complementary pairs, Yang multiplication and concatenation with disjoint basis directions. A signed integer $s$ denotes the vector $\operatorname{sgn}(s)e_{|s|-1}$.
+* [words.py](words.py) implements complementary pairs, Yang multiplication and concatenation with disjoint basis directions. A signed integer $s$ denotes the vector $\mathrm{sgn}(s)e_{|s|-1}$.
 * [matrices.py](matrices.py) implements finite fields, conference matrices, Goethals–Seidel arrays and the doubling construction for large orders.
 * [boxes.py](boxes.py) evaluates the four types of box in the additive construction and the smaller substitution at multiples of nine.
 * [fields.py](fields.py) implements the conference, balanced table and projective constructions.

@@ -14,8 +14,8 @@ The second result counts agreements by the integer equality $2A=v^d$, so there i
 
 The main argument is short once the constructions are available. In [Classification.lean](lean/Hadamard/Classification.lean), [`every_odd`](lean/Hadamard/Classification.lean#L28) proves existence at side $2n$ with only `Odd n` as input.
 
-* At $n\ge1\,000\,000$ it invokes [`large`](lean/Hadamard/Intervals.lean#L356).
-* At $n<1\,000\,000$ it invokes [`finish`](lean/Hadamard/Small.lean#L313), combining two additive families with a verified list of remaining cases.
+* At $`n\ge1\,000\,000`$ it invokes [`large`](lean/Hadamard/Intervals.lean#L356).
+* At $`n<1\,000\,000`$ it invokes [`finish`](lean/Hadamard/Small.lean#L313), combining two additive families with a verified list of remaining cases.
 
 [`every_even`](lean/Hadamard/Classification.lean#L34) uses [`all_even_of_twice_odd`](lean/Hadamard/Basic.lean#L186) to put back the factors of two. The tensor product is [`HasCube.mul`](lean/Hadamard/Basic.lean#L167). The converse is [`even_of_cube`](lean/Hadamard/Basic.lean#L211). Raising the dimension uses [`Sections.grow_one`](lean/Hadamard/Basic.lean#L299) and [`HasCube.higher`](lean/Hadamard/Basic.lean#L335).
 
@@ -31,9 +31,9 @@ The main argument is short once the constructions are available. In [Classificat
 
 The word condition in Lean tests every integer weight $f$ on differences. It says
 
-$$
+```math
 \sum_{i,j}\langle A_i,A_j\rangle f(i-j)=t f(0).
-$$
+```
 
 Indicator weights select individual lags. This form makes it easy to change the index set, take a periodic sum or concatenate words in disjoint directions.
 
