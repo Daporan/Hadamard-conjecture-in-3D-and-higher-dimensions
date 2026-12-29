@@ -1,0 +1,30 @@
+# Lean and Lake
+.lake/
+.verification/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ndjson
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# TeX work files
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local settings
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/
