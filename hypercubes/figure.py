@@ -9,7 +9,7 @@ for face in ("Regular","Bold"):
 
 H = Hypercube(22)
 W, K = 436, 163
-c = canvas.Canvas("matchings.pdf", pagesize=(W, K), invariant=1)
+c = canvas.Canvas("matchings.pdf", pagesize=(W, K), invariant=1, initialFontName="LS-Regular")
 c.setTitle("Two consecutive matchings when n = 11")
 navy = "#142D47"
 green = "#006958"

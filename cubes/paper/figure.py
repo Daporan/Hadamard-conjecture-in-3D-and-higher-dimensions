@@ -11,7 +11,7 @@ fonts = Path("/usr/share/fonts/truetype/liberation")
 for weight in ("Regular", "Bold"):
     pdfmetrics.registerFont(TTFont("Body"+weight, str(fonts / ("LiberationSans-"+weight+".ttf"))))
 
-c = canvas.Canvas("rectangles.pdf", pagesize=(446, 144), invariant=1)
+c = canvas.Canvas("rectangles.pdf", pagesize=(446, 144), invariant=1, initialFontName="BodyRegular")
 c.setTitle("Comparing the four transverse rectangles")
 navy, green, rust = "#142D47", "#006958", "#984213"
 gray = "#485B6E"

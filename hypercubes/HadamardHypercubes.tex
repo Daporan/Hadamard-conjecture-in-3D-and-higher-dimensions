@@ -7,7 +7,7 @@
 \definecolor{accent}{HTML}{006958}
 \definecolor{slate}{HTML}{465C70}
 \usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
-  pdftitle={Hadamard hypercubes of every even order in dimension at least four}]{hyperref}
+  pdftitle={Hadamard hypercubes of every even order in dimension at least four},bookmarksnumbered=true]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{slate}Hadamard hypercubes of every even order}
 \fancyhead[R]{\small\sffamily\color{slate}29 December 2026}
@@ -30,11 +30,26 @@
 \renewcommand{\proofname}{\textsf{Proof}}
 \setlength{\parskip}{3.5pt plus .6pt}
 \setlength{\parindent}{0pt}
-\setlength{\abovedisplayskip}{6pt plus 1pt}
-\setlength{\belowdisplayskip}{6pt plus 1pt}
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
+% Preserve mathematical symbols when searching and copying from the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  % Latin Modern constructs the mapsto arrow from a bar and an arrow.
+  \pdfglyphtounicode{mapsto}{007C}
+  % Extensible delimiters otherwise use private-use character codes.
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+  \pdfglyphtounicode{braceex}{23AA}
+  \pdfglyphtounicode{floorleftBig}{230A}
+  \pdfglyphtounicode{floorrightBig}{230B}
+\fi
 \begin{document}
+\setlength{\abovedisplayshortskip}{8pt plus 1pt}
 \thispagestyle{intro}
 {\sffamily\bfseries\color{accent}\small RESEARCH NOTE\hfill 29 DECEMBER 2026\par}
 \vspace{11pt}
@@ -63,23 +78,24 @@ $x\in[v]^{d-1}$. The hyperplane condition is
 \end{equation}
 This is the $(v,d,d-1)$ condition of Bahmanian and Suda~\cite{BS}.
 No condition on lower-dimensional sections is imposed.
-\begin{main}
+\begin{main}\raggedright
 Let $v>1$ and $d\ge4$ be integers. A sign array satisfying
-\eqref{goal} exists if and only if $v$ is even.
+\eqref{goal} exists if~and~only~if~$v$~is~even.
 \end{main}
-Necessity follows because the left side is a sum of $v^{d-1}$ signs.
+Necessity follows because the left side is a sum of $v^{d-1}$ signs.\newline
 For $v=1$ the condition is vacuous.
 
 Kr\v cadinac, Pav\v cevi\'c and Tabak~\cite[p.~2]{KPT} cite
 Yang, Niu and Xu~\cite[Question~12, p.~419]{Yang} for the all-even existence
 question in the discussion of dimensions at least four.
-Yang~\cite[p.~87]{Yang86} raised the all-even question and stated a
+Yang~\mbox{\cite[p.~87]{Yang86}} raised the all-even question and stated a
 conditional result assuming the ordinary Hadamard conjecture.
 See also \cite{Yang88} and \cite[slide~5]{Talk}. We remove this hypothesis
-for \eqref{goal} when $d\ge4$. The companion paper treats $d=3$. The ordinary matrix question remains open.
+for \eqref{goal} when $d\ge4$. The companion paper treats $d=3$. The ordinary matrix \mbox{question remains open.}
 
 \tagline{Reduction to dimension four.}
-Identify $[v]$ with $\Z/v\Z$. From a solution $H$ in dimension $d$ form
+Identify $[v]$ with $\Z/v\Z$.\par
+From a solution $H$ in dimension $d$ form
 \[
   H'(x_1,\ldots,x_{d+1})=H(x_1+x_2,x_3,\ldots,x_{d+1}).
 \]
@@ -351,28 +367,29 @@ this rule using integer arithmetic.
 
 \begingroup\small
 \renewcommand{\refname}{References}
-\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{1pt}
 \bibitem{BS}
 A. Bahmanian and S. Suda, \emph{Hadamard Hypercubes}, 2026,
 \href{https://arxiv.org/abs/2605.16722}{arXiv:2605.16722}.
 \bibitem{Golay}
 M. J. E. Golay, \emph{Complementary series}, IRE Trans. Inform. Theory
-\textbf{7} (1961), 82--87. \href{https://doi.org/10.1109/TIT.1961.1057620}{DOI 10.1109/TIT.1961.1057620}.
+\textbf{7} (1961), 82--87. \href{https://doi.org/10.1109/TIT.1961.1057620}{DOI~10.1109/TIT.1961.1057620}.
 \bibitem{Talk}
 V. Kr\v cadinac, \href{https://web.math.pmf.unizg.hr/acco/conf/CSEECDMA-HigherDim.pdf\#page=19}{\emph{On higher-dimensional Hadamard matrices and designs}},
-conference slides, 11 June 2024, slide 5.
+conference slides, 11~June~2024, slide~5.
 \bibitem{KPT}
 V. Kr\v cadinac, M. O. Pav\v cevi\'c and K. Tabak, \emph{Three-dimensional
 Hadamard matrices of Paley type}, Finite Fields Appl. \textbf{92} (2023),
 102306. \href{https://arxiv.org/pdf/2305.12415v2\#page=2}{arXiv:2305.12415v2}.
 \bibitem{Yang86}
 Y. X. Yang, \emph{Proofs of some conjectures about higher-dimensional
-Hadamard matrices} (in Chinese), Kexue Tongbao \textbf{31} (1986), no.~2,
-85--88. \href{https://doi.org/10.1360/csb1986-31-2-85}{DOI 10.1360/csb1986-31-2-85}.
+Hadamard matrices} (in~Chinese), Kexue Tongbao \textbf{31} (1986), no.~2,
+85--88. \href{https://doi.org/10.1360/csb1986-31-2-85}{DOI~10.1360/csb1986-31-2-85}.
 \bibitem{Yang88}
 Y. X. Yang and Z. M. Hu, \emph{A new proof for the higher-dimensional Hadamard matrices},
-J. Syst. Sci. Math. Sci. \textbf{8} (1988), no.~1, 52--55.
-\href{https://zbmath.org/0654.05015}{Summary, Zbl 0654.05015}.
+J.~Syst. Sci. Math. Sci. \textbf{8} (1988), no.~1, 52--55.
+\href{https://zbmath.org/0654.05015}{Summary, Zbl~0654.05015}.
 \bibitem{Yang}
 Y. X. Yang, X. X. Niu and C. Q. Xu, \emph{Theory and Applications of
 Higher-Dimensional Hadamard Matrices}, 2nd ed., Chapman \& Hall/CRC,
